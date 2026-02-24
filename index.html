@@ -482,17 +482,17 @@
             </div>
           </section>
 
-          <!-- ═══ REGISTER CONTROLLER ═══ -->
-          <section id="register-controller" class="mb-16 scroll-mt-20">
-            <h2 class="text-3xl font-bold text-gray-900 mb-2 tracking-tight">Step 3: Update Register Controller</h2>
-            <p class="text-gray-500 mb-6">Add role validation and creation</p>
+<!-- ═══ REGISTER CONTROLLER ═══ -->
+<section id="register-controller" class="mb-16 scroll-mt-20">
+  <h2 class="text-3xl font-bold text-gray-900 mb-2 tracking-tight">Step 3: Update Register Controller</h2>
+  <p class="text-gray-500 mb-6">Add role validation and creation</p>
 
-            <div class="rounded-xl overflow-hidden border border-gray-200 mb-4">
-              <div class="flex items-center justify-between px-4 py-2.5 bg-gray-800">
-                <span class="text-xs font-mono text-gray-400">app/Http/Controllers/Auth/RegisterController.php</span>
-                <button onclick="copyCode(this)" class="text-xs text-gray-400 hover:text-white transition px-2.5 py-1 rounded-md hover:bg-gray-700">Copy</button>
-              </div>
-              <pre class="bg-gray-900 px-5 py-4 text-sm text-gray-100 overflow-x-auto font-mono leading-relaxed"><code><span class="text-gray-500">// In validator method</span>
+  <div class="rounded-xl overflow-hidden border border-gray-200 mb-4">
+    <div class="flex items-center justify-between px-4 py-2.5 bg-gray-800">
+      <span class="text-xs font-mono text-gray-400">app/Http/Controllers/Auth/RegisterController.php</span>
+      <button onclick="copyCode(this)" class="text-xs text-gray-400 hover:text-white transition px-2.5 py-1 rounded-md hover:bg-gray-700">Copy</button>
+    </div>
+    <pre class="bg-gray-900 px-5 py-4 text-sm text-gray-100 overflow-x-auto font-mono leading-relaxed"><code><span class="text-gray-500">// In validator method</span>
 <span class="text-purple-400">return</span> Validator::<span class="text-blue-300">make</span>($data, [
     <span class="text-green-400">'name'</span> => [<span class="text-green-400">'required'</span>, <span class="text-green-400">'string'</span>, <span class="text-green-400">'max:255'</span>],
     <span class="text-green-400">'email'</span> => [<span class="text-green-400">'required'</span>, <span class="text-green-400">'string'</span>, <span class="text-green-400">'email'</span>, <span class="text-green-400">'max:255'</span>, <span class="text-green-400">'unique:users'</span>],
@@ -510,8 +510,36 @@
         <span class="text-green-400">'role'</span> => $data[<span class="text-green-400">'role'</span>], <span class="text-gray-500">// 👈 Add this</span>
     ]);
 }</code></pre>
-            </div>
-          </section>
+  </div>
+
+  <div class="rounded-xl overflow-hidden border border-gray-200 mb-4">
+    <div class="flex items-center justify-between px-4 py-2.5 bg-gray-800">
+      <span class="text-xs font-mono text-gray-400">resources/views/vendor/adminlte/auth/register.blade.php</span>
+      <button onclick="copyCode(this)" class="text-xs text-gray-400 hover:text-white transition px-2.5 py-1 rounded-md hover:bg-gray-700">Copy</button>
+    </div>
+    <pre class="bg-gray-900 px-5 py-4 text-sm text-gray-100 overflow-x-auto font-mono leading-relaxed"><code><span class="text-gray-500">{{-- Role field --}}</span>
+<span class="text-red-400">&lt;</span><span class="text-blue-300">div</span> <span class="text-green-400">class</span><span class="text-red-400">=</span><span class="text-yellow-200">"input-group mb-3"</span><span class="text-red-400">></span>
+    <span class="text-red-400">&lt;</span><span class="text-blue-300">select</span> <span class="text-green-400">name</span><span class="text-red-400">=</span><span class="text-yellow-200">"role"</span> 
+        <span class="text-green-400">class</span><span class="text-red-400">=</span><span class="text-yellow-200">"form-control @error('role') is-invalid @enderror"</span><span class="text-red-400">></span>
+        <span class="text-red-400">&lt;</span><span class="text-blue-300">option</span> <span class="text-green-400">value</span><span class="text-red-400">=</span><span class="text-yellow-200">""</span><span class="text-red-400">></span>-- Pilih Role --<span class="text-red-400">&lt;/</span><span class="text-blue-300">option</span><span class="text-red-400">></span>
+        <span class="text-red-400">&lt;</span><span class="text-blue-300">option</span> <span class="text-green-400">value</span><span class="text-red-400">=</span><span class="text-yellow-200">"admin"</span> {{ old('role') == 'admin' ? 'selected' : '' }}<span class="text-red-400">></span>Admin<span class="text-red-400">&lt;/</span><span class="text-blue-300">option</span><span class="text-red-400">></span>
+        <span class="text-red-400">&lt;</span><span class="text-blue-300">option</span> <span class="text-green-400">value</span><span class="text-red-400">=</span><span class="text-yellow-200">"siswa"</span> {{ old('role') == 'siswa' ? 'selected' : '' }}<span class="text-red-400">></span>Siswa<span class="text-red-400">&lt;/</span><span class="text-blue-300">option</span><span class="text-red-400">></span>
+    <span class="text-red-400">&lt;/</span><span class="text-blue-300">select</span><span class="text-red-400">></span>
+
+    <span class="text-red-400">&lt;</span><span class="text-blue-300">div</span> <span class="text-green-400">class</span><span class="text-red-400">=</span><span class="text-yellow-200">"input-group-append"</span><span class="text-red-400">></span>
+        <span class="text-red-400">&lt;</span><span class="text-blue-300">div</span> <span class="text-green-400">class</span><span class="text-red-400">=</span><span class="text-yellow-200">"input-group-text"</span><span class="text-red-400">></span>
+            <span class="text-red-400">&lt;</span><span class="text-blue-300">span</span> <span class="text-green-400">class</span><span class="text-red-400">=</span><span class="text-yellow-200">"fas fa-user-tag {{ config('adminlte.classes_auth_icon', '') }}"</span><span class="text-red-400">></span><span class="text-red-400">&lt;/</span><span class="text-blue-300">span</span><span class="text-red-400">></span>
+        <span class="text-red-400">&lt;/</span><span class="text-blue-300">div</span><span class="text-red-400">></span>
+    <span class="text-red-400">&lt;/</span><span class="text-blue-300">div</span><span class="text-red-400">></span>
+
+    <span class="text-red-400">@</span><span class="text-blue-300">error</span>(<span class="text-green-400">'role'</span>)
+        <span class="text-red-400">&lt;</span><span class="text-blue-300">span</span> <span class="text-green-400">class</span><span class="text-red-400">=</span><span class="text-yellow-200">"invalid-feedback"</span> <span class="text-green-400">role</span><span class="text-red-400">=</span><span class="text-yellow-200">"alert"</span><span class="text-red-400">></span>
+            <span class="text-red-400">&lt;</span><span class="text-blue-300">strong</span><span class="text-red-400">></span>{{ $message }}<span class="text-red-400">&lt;/</span><span class="text-blue-300">strong</span><span class="text-red-400">></span>
+        <span class="text-red-400">&lt;/</span><span class="text-blue-300">span</span><span class="text-red-400">></span>
+    <span class="text-red-400">@</span><span class="text-blue-300">enderror</span>
+<span class="text-red-400">&lt;/</span><span class="text-blue-300">div</span><span class="text-red-400">></span></code></pre>
+  </div>
+</section>
 
           <!-- ═══ REGISTER VIEW ═══ -->
           <section id="register-view" class="mb-16 scroll-mt-20">
@@ -2706,7 +2734,7 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'Escape') pinClear()
   else if (e.key === 'Enter' && currentPin.length === 4) checkPin()
 })
-
+g
 // ─── LOCK ─────────────────────────────────────────────────────
 function lockDocs() {
   currentPin = ''
